@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Literal
 from uuid import UUID
 
 from src.application.common.dto import DTO
@@ -10,6 +11,7 @@ class User(DTO):
     username: str
     first_name: str
     last_name: str | None
+    deleted: Literal[False] = field(default=False, init=False)
 
     @property
     def full_name(self) -> str:
