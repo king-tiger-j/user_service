@@ -40,7 +40,7 @@ class SetUserUsernameHandler(CommandHandler[SetUserUsername, dto.User]):
             raise UsernameAlreadyExists(str(username))
 
         user = await self._user_repo.acquire_user_by_id(user_id)
-        user.set_username(Username(command.username))
+        user.set_username(username)
         await self._user_repo.update_user(user)
         await self._mediator.publish(user.pull_events())
         await self._uow.commit()
