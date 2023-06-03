@@ -9,4 +9,5 @@ class UserCreated(Event):  # noqa
     user_id: UUID
     username: str
     first_name: str
-    last_name: str | None
+    last_name: str
+    middle_name: str | None
